@@ -116,6 +116,30 @@ img { display: block; max-width: 100%; }
 .sobre { padding: 10px var(--margem) 60px; max-width: 1100px; }
 .sobre h1 { margin: 0 0 28px; font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
 .sobre .bio { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 40px; }
+.apresenta { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 40px; }
+.apresenta img { width: 180px; height: 180px; object-fit: cover; filter: grayscale(1); }
+.apresenta .bio { margin: 0; }
+
+/* recado */
+.recado { margin-top: 72px; border-top: var(--fio); padding-top: 10px; }
+.recado h2 { margin: 0 0 18px; font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
+.recado form { display: flex; flex-direction: column; gap: 22px; }
+.campo { display: flex; flex-direction: column; gap: 4px; font-size: 15px; }
+.campo span { opacity: .55; }
+.campo input, .campo textarea {
+  font: inherit; font-size: 19px; color: var(--tinta); background: transparent;
+  border: 0; border-bottom: var(--fio); border-radius: 0; padding: 6px 0; outline: none; resize: vertical;
+}
+.campo.grande textarea { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; letter-spacing: -0.015em; min-height: 3.8em; }
+.campo input:focus, .campo textarea:focus { border-bottom-width: 2px; }
+.recado .linha { display: grid; grid-template-columns: 1fr 1fr auto; gap: 20px; align-items: end; }
+.recado button {
+  font: inherit; font-size: 19px; background: var(--tinta); color: var(--papel);
+  border: 0; border-radius: 30px; padding: 12px 26px; min-height: 44px; cursor: pointer;
+}
+.recado button:disabled { opacity: .4; cursor: default; }
+.recado .aviso { margin: 0; min-height: 1.3em; font-size: 15px; }
+
 .contatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: var(--fio); padding-top: 8px; font-size: 15px; }
 .contatos span { display: block; opacity: .55; }
 
@@ -132,4 +156,8 @@ img { display: block; max-width: 100%; }
   .galeria { padding: 16px var(--margem) 32px; }
   .par { grid-template-columns: 1fr; }
   .contatos { grid-template-columns: 1fr; }
+  .apresenta { grid-template-columns: 1fr; gap: 18px; }
+  .apresenta img { width: 140px; height: 140px; }
+  .recado .linha { grid-template-columns: 1fr; }
+  .recado button { justify-self: start; }
 }

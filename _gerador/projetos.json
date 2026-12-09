@@ -5,7 +5,9 @@
     "cidade": "Rio de Janeiro",
     "instagram": "https://www.instagram.com/amandamatos12/",
     "email": "matosamanda12@gmail.com",
-    "behance": "https://www.behance.net/amandacosta86"
+    "behance": "https://www.behance.net/amandacosta86",
+    "recado": false,
+    "recado_destino": ""
   },
   "projetos": [
     {"slug": "jantar-fofo", "nome": "Jantar Fofo", "ano": "2024–2026", "tipo": "Identidade, menu, flyers, campanha",

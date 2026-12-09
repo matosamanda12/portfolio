@@ -163,6 +163,28 @@ def pagina_projeto(cfg, p, prox, total):
 """)
 
 
+def recado(cfg):
+    """Formulário de recado. Só aparece com "recado" ligado em projetos.json.
+    Sem "recado_destino" (o endereço do serviço que entrega por email) ele fica em modo teste:
+    mostra a confirmação mas não envia nada."""
+    if not cfg.get("recado"):
+        return ""
+    destino = cfg.get("recado_destino", "")
+    return f"""<section class="recado" aria-labelledby="titulo-recado">
+<h2 id="titulo-recado">Deixa um recado</h2>
+<form action="{e(destino)}" method="POST" data-teste="{'nao' if destino else 'sim'}">
+<label class="campo grande"><span>Recado</span><textarea name="recado" rows="3" required placeholder="Escreve aqui…"></textarea></label>
+<div class="linha">
+<label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" required></label>
+<label class="campo"><span>Seu email, se quiser resposta</span><input name="email" type="email" autocomplete="email"></label>
+<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button type="submit">Enviar →</button>
+</div>
+<p class="aviso" role="status" aria-live="polite"></p>
+</form>
+</section>"""
+
+
 def pagina_sobre(cfg, total):
     def contato(rotulo, valor, href):
         if not valor:
@@ -174,13 +196,18 @@ def pagina_sobre(cfg, total):
 {topo(cfg, "../", "sobre", total)}
 <main class="sobre">
 <h1>Sobre</h1>
+<div class="apresenta">
+<img src="../img/amanda.jpg" width="276" height="276" alt="Foto de {e(cfg["nome"])}">
 <p class="bio">[Um parágrafo sobre você, na sua voz: o que você faz, como desenha, com quem gosta de trabalhar.]</p>
+</div>
 <div class="contatos">
 {contato("Email", cfg.get("email"), "mailto:" + cfg.get("email", ""))}
 {contato("Instagram", insta.rstrip("/").split("/")[-1] if insta else "", insta)}
 {contato("Behance", "amandacosta86" if cfg.get("behance") else "", cfg.get("behance", ""))}
 </div>
+{recado(cfg)}
 </main>
+{'<script src="../js/recado.js"></script>' if cfg.get("recado") else ""}
 </body>
 </html>
 """)
