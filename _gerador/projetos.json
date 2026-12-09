@@ -352,11 +352,6 @@
           "Poster",
           "",
           2
-        ],
-        [
-          "Scroll infinito",
-          "Scroll infinito",
-          1
         ]
       ]
     },
@@ -364,30 +359,13 @@
       "slug": "melted",
       "nome": "Melted",
       "ano": "2026",
-      "tipo": "Tratamento de imagem, memes",
-      "texto": "Memes da Melted Videos recortados e tratados em quatro linguagens digitais (pixel, retícula, RGB e dither) para as peças da aula aberta e do curso internet.BR, feitos com a Seiva.",
-      "secoes": true,
-      "grade": true,
+      "tipo": "Animação",
+      "texto": "[texto breve sobre o projeto]",
       "partes": [
         [
-          "Pixel",
-          "Pixel",
-          18
-        ],
-        [
-          "Retícula",
-          "Retícula",
-          18
-        ],
-        [
-          "RGB",
-          "RGB",
-          18
-        ],
-        [
-          "Dither",
-          "Dither",
-          18
+          "Scroll infinito",
+          "Scroll infinito",
+          1
         ]
       ]
     }
