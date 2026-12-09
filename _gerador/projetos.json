@@ -22,7 +22,7 @@
     "formacao": [
       ["PUC-Rio", "design com ênfase em comunicação visual", ""]
     ],
-    "competencias": ["pacote Adobe completo", "Premiere", "Figma", "Claude", "inglês fluente"]
+    "competencias": ["Illustrator", "Photoshop", "Fresco", "Premiere", "Figma", "Claude"]
   },
   "projetos": [
     {"slug": "jantar-fofo", "nome": "Jantar Fofo", "ano": "2024–2026", "tipo": "Identidade, menu, flyers, campanha",
