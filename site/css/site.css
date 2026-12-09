@@ -37,6 +37,7 @@ img { display: block; max-width: 100%; }
   z-index: 2;
 }
 .topo .nome { font-weight: 500; }
+.topo .nome:hover, .ficha .alto a:first-child:hover { text-decoration: none; }
 .topo .atual { opacity: .45; }
 .topo .fim { text-align: right; }
 
