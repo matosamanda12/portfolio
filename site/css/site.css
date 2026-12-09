@@ -117,7 +117,7 @@ img { display: block; max-width: 100%; }
 .sobre h1 { margin: 0 0 28px; font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
 .sobre .bio { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 40px; }
 .apresenta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 40px; }
-.apresenta img { width: 180px; height: 180px; object-fit: cover; }
+.apresenta img { width: 180px; height: 180px; object-fit: cover; border: 3px solid #FF2BD6; }
 .apresenta .bio { margin: 0; }
 
 /* currículo */
