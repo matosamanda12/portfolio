@@ -153,6 +153,19 @@ def galeria(p, imagens):
 {midia}
 <figcaption><span>{e(leg)}</span><span>{n + 1}/{total}</span></figcaption>
 </figure>"""))
+    if p.get("grade"):
+        blocos, atual = [], []
+        for vert, html in figs:
+            if vert is None:
+                if atual:
+                    blocos.append('<div class="grade">\n' + "\n".join(atual) + "\n</div>")
+                    atual = []
+                blocos.append(html)
+            else:
+                atual.append(html)
+        if atual:
+            blocos.append('<div class="grade">\n' + "\n".join(atual) + "\n</div>")
+        return "\n".join(blocos)
     blocos, i = [], 0
     while i < len(figs):
         if figs[i][0] and i + 1 < len(figs) and figs[i + 1][0]:

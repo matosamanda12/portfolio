@@ -179,3 +179,9 @@ img { display: block; max-width: 100%; }
 .galeria video { display: block; width: 100%; height: auto; }
 .galeria .secao { font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin: 60px 0 0; padding-top: 16px; border-top: 1px solid currentColor; }
 .galeria .secao:first-child { margin-top: 0; }
+
+/* grade de peças pequenas (memes) */
+.grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.grade img { background: none; }
+.grade figcaption { display: none; }
+@media (max-width: 800px) { .grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
