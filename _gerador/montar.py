@@ -68,9 +68,16 @@ n.addEventListener('mousemove',function(ev){{f.style.left=(ev.clientX+18)+'px';f
 
 def medidas(pasta):
     """Largura e altura de cada imagem, lidas com sips."""
-    arqs = sorted(p for p in pasta.glob("[0-9][0-9].jpg"))
+    todos = sorted(p for p in pasta.glob("[0-9][0-9].*") if p.suffix in (".jpg", ".mp4"))
+    videos = {}
+    for v in (p for p in todos if p.suffix == ".mp4"):
+        import cv2
+        c = cv2.VideoCapture(str(v))
+        videos[v.name] = (int(c.get(cv2.CAP_PROP_FRAME_WIDTH)), int(c.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+        c.release()
+    arqs = [p for p in todos if p.suffix == ".jpg"]
     if not arqs:
-        return []
+        return [(a.name, *videos[a.name]) for a in todos]
     saida = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", *map(str, arqs)],
                            capture_output=True, text=True).stdout
     dims, w = {}, None
@@ -83,7 +90,8 @@ def medidas(pasta):
             w = int(linha.split()[-1])
         elif linha.startswith("pixelHeight"):
             dims[atual] = (w, int(linha.split()[-1]))
-    return [(a.name, *dims[a.name]) for a in arqs]
+    dims.update(videos)
+    return [(a.name, *dims[a.name]) for a in todos]
 
 
 def capa(pasta):
@@ -123,16 +131,26 @@ def pagina_indice(cfg, projetos):
 
 def galeria(p, imagens):
     """Agrupa imagens: duas verticais seguidas ficam lado a lado; o resto ocupa a largura toda."""
-    legendas = []
+    legendas, inicio = [], {}
     for parte in p["partes"]:
+        if p.get("secoes"):
+            inicio[len(legendas)] = parte[0]
         legendas.extend([parte[1]] * p["_qtd"][parte[0]])
     total = len(imagens)
     figs = []
     for n, (arq, w, h) in enumerate(imagens):
         leg = legendas[n] if n < len(legendas) else ""
         alt = f'{p["nome"]}' + (f", {leg}" if leg else "") + f", imagem {n + 1}"
+        src = f'../../img/{p["slug"]}/{arq}'
+        if arq.endswith(".mp4"):
+            midia = (f'<video src="{src}" width="{w}" height="{h}" autoplay muted loop playsinline '
+                     f'preload="{"auto" if n < 2 else "metadata"}" aria-label="{e(alt)}"></video>')
+        else:
+            midia = f'<img src="{src}" width="{w}" height="{h}" alt="{e(alt)}" loading="{"eager" if n < 2 else "lazy"}">'
+        if n in inicio:
+            figs.append((None, f'<h2 class="secao">{e(inicio[n])}</h2>'))
         figs.append((h > w * 1.05, f"""<figure>
-<img src="../../img/{p["slug"]}/{arq}" width="{w}" height="{h}" alt="{e(alt)}" loading="{'eager' if n < 2 else 'lazy'}">
+{midia}
 <figcaption><span>{e(leg)}</span><span>{n + 1}/{total}</span></figcaption>
 </figure>"""))
     blocos, i = [], 0

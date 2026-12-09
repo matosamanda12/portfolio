@@ -1,3 +1,5 @@
 .DS_Store
 _gerador/.tmp/
 __pycache__/
+_gerador/seiva-selecao/
+_gerador/prancha-seiva.jpg

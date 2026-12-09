@@ -145,7 +145,7 @@
       "slug": "desenhos",
       "nome": "Desenhos",
       "ano": "2024–2026",
-      "tipo": "Ilustração",
+      "tipo": "Ilustração, pintura digital",
       "texto": "[texto breve sobre o projeto]",
       "partes": [
         [
@@ -172,6 +172,11 @@
           "TIOS",
           "Tios",
           5
+        ],
+        [
+          "Pintura Digital Feliz Aniversário",
+          "Feliz Aniversário",
+          1
         ]
       ]
     },
@@ -325,24 +330,11 @@
       ]
     },
     {
-      "slug": "feliz-aniversario",
-      "nome": "Feliz Aniversário",
-      "ano": "2025",
-      "tipo": "Pintura digital",
-      "texto": "[texto breve sobre o projeto]",
-      "partes": [
-        [
-          "Pintura Digital Feliz Aniversário",
-          ""
-        ]
-      ]
-    },
-    {
-      "slug": "poster",
-      "nome": "Poster",
+      "slug": "seiva",
+      "nome": "Seiva",
       "ano": "2026",
       "tipo": "Poster",
-      "texto": "[renomear e escrever]",
+      "texto": "[texto breve sobre o projeto]",
       "partes": [
         [
           "Poster",
