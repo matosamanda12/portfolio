@@ -174,3 +174,8 @@ img { display: block; max-width: 100%; }
 /* foto que aparece junto do cursor no nome */
 .eu-hover { position: fixed; left: 0; top: 0; width: 240px; height: auto; pointer-events: none; z-index: 999; opacity: 0; transition: opacity .12s; }
 .eu-hover.ver { opacity: 1; }
+
+/* vídeos e seções dentro de um projeto */
+.galeria video { display: block; width: 100%; height: auto; }
+.galeria .secao { font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; margin: 60px 0 0; padding-top: 16px; border-top: 1px solid currentColor; }
+.galeria .secao:first-child { margin-top: 0; }
