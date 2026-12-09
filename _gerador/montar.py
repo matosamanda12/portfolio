@@ -53,7 +53,7 @@ def topo(cfg, raiz, atual, total):
 {item("Sobre", raiz + "sobre/", "sobre")}
 {behance}
 {insta}
-<span class="fim some-celular">{total} projetos</span>
+<span class="fim some-celular"></span>
 </header>
 """
 
@@ -103,8 +103,8 @@ def pagina_indice(cfg, projetos):
 <p class="lista">{lista}</p>
 </main>
 <footer class="rodape">
-<span data-info-atual>{len(projetos)} projetos</span>
-<span>passe o mouse nos nomes</span>
+<span data-info-atual></span>
+<span></span>
 <span>{e(cfg["cidade"])}</span>
 </footer>
 <script src="js/indice.js"></script>
