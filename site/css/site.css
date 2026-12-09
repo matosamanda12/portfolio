@@ -116,7 +116,7 @@ img { display: block; max-width: 100%; }
 .sobre { padding: 10px var(--margem) 60px; max-width: 1100px; }
 .sobre h1 { margin: 0 0 28px; font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
 .sobre .bio { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 40px; }
-.apresenta { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 40px; }
+.apresenta { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; margin-bottom: 40px; }
 .apresenta img { width: 180px; height: 180px; object-fit: cover; }
 .apresenta .bio { margin: 0; }
 
@@ -156,7 +156,7 @@ img { display: block; max-width: 100%; }
   .galeria { padding: 16px var(--margem) 32px; }
   .par { grid-template-columns: 1fr; }
   .contatos { grid-template-columns: 1fr; }
-  .apresenta { grid-template-columns: 1fr; gap: 18px; }
+
   .apresenta img { width: 140px; height: 140px; }
   .recado .linha { grid-template-columns: 1fr; }
   .recado button { justify-self: start; }
