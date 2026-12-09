@@ -1,0 +1,209 @@
+"""Monta o site a partir de projetos.json.
+
+Gera:
+  site/index.html                  o Índice
+  site/projetos/<slug>/index.html  uma página por projeto (coluna fixa + imagens descendo)
+  site/sobre/index.html            sobre e contato
+  site/img/<slug>/capa.jpg         capa pequena usada no fundo do Índice
+
+Uso: python3 portfolio/_gerador/montar.py
+Rode baixar.py antes se tiver projeto novo.
+"""
+import html
+import json
+import subprocess
+from pathlib import Path
+
+AQUI = Path(__file__).resolve().parent
+SITE = AQUI.parent / "site"
+FONTE = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
+         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         '<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">')
+
+
+def e(t):
+    return html.escape(str(t), quote=True)
+
+
+def cabeca(titulo, raiz, descricao=""):
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(descricao)}">
+{FONTE}
+<link rel="stylesheet" href="{raiz}css/site.css">
+</head>
+"""
+
+
+def topo(cfg, raiz, atual, total):
+    def item(rotulo, href, chave, extra=""):
+        cls = (' class="atual"' if chave == atual else "")
+        return f'<a href="{href}"{cls}{extra}>{rotulo}</a>'
+    behance = (f'<a href="{e(cfg["behance"])}" class="some-celular">Behance ↗</a>'
+               if cfg.get("behance") else "<span></span>")
+    insta = (f'<a href="{e(cfg["instagram"])}" class="some-celular">Instagram ↗</a>'
+             if cfg.get("instagram") else '<span class="some-celular"></span>')
+    return f"""<header class="topo">
+<a href="{raiz}" class="nome">{e(cfg["nome"])}</a>
+{item("Índice", raiz, "indice")}
+{item("Sobre", raiz + "sobre/", "sobre")}
+{behance}
+{insta}
+<span class="fim some-celular">{total} projetos</span>
+</header>
+"""
+
+
+def medidas(pasta):
+    """Largura e altura de cada imagem, lidas com sips."""
+    arqs = sorted(p for p in pasta.glob("[0-9][0-9].jpg"))
+    if not arqs:
+        return []
+    saida = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", *map(str, arqs)],
+                           capture_output=True, text=True).stdout
+    dims, w = {}, None
+    atual = None
+    for linha in saida.splitlines():
+        linha = linha.strip()
+        if linha.startswith("/"):
+            atual = Path(linha).name
+        elif linha.startswith("pixelWidth"):
+            w = int(linha.split()[-1])
+        elif linha.startswith("pixelHeight"):
+            dims[atual] = (w, int(linha.split()[-1]))
+    return [(a.name, *dims[a.name]) for a in arqs]
+
+
+def capa(pasta):
+    destino = pasta / "capa.jpg"
+    origem = pasta / "01.jpg"
+    if origem.exists() and not destino.exists():
+        subprocess.run(["sips", "-Z", "640", "-s", "format", "jpeg", "-s", "formatOptions", "70",
+                        str(origem), "--out", str(destino)], check=True, capture_output=True)
+
+
+def pagina_indice(cfg, projetos):
+    itens = []
+    for i, p in enumerate(projetos):
+        sep = ", " if i < len(projetos) - 1 else ""
+        itens.append(
+            f'<a href="projetos/{p["slug"]}/" data-capa="img/{p["slug"]}/capa.jpg" '
+            f'data-info="{e(p["nome"])} — {e(p["tipo"])}, {e(p["ano"])}">{e(p["nome"])}</a>{sep}')
+    lista = "".join(itens)
+    return (cabeca(f'{cfg["nome"]} — índice', "", f'Portfólio de {cfg["nome"]}, designer no {cfg["cidade"]}.')
+            + f"""<body class="pagina-indice">
+<div class="fundo" aria-hidden="true"><img alt="" src=""></div>
+{topo(cfg, "", "indice", len(projetos))}
+<main>
+<h1 class="sr-only" style="position:absolute;left:-9999px">{e(cfg["nome"])} — projetos</h1>
+<p class="lista">{lista}</p>
+</main>
+<footer class="rodape">
+<span data-info-atual>{len(projetos)} projetos</span>
+<span>passe o mouse nos nomes</span>
+<span>{e(cfg["cidade"])}</span>
+</footer>
+<script src="js/indice.js"></script>
+</body>
+</html>
+""")
+
+
+def galeria(p, imagens):
+    """Agrupa imagens: duas verticais seguidas ficam lado a lado; o resto ocupa a largura toda."""
+    legendas = []
+    for titulo, legenda in p["partes"]:
+        legendas.extend([legenda] * p["_qtd"][titulo])
+    total = len(imagens)
+    figs = []
+    for n, (arq, w, h) in enumerate(imagens):
+        leg = legendas[n] if n < len(legendas) else ""
+        alt = f'{p["nome"]}' + (f", {leg}" if leg else "") + f", imagem {n + 1}"
+        figs.append((h > w * 1.05, f"""<figure>
+<img src="../../img/{p["slug"]}/{arq}" width="{w}" height="{h}" alt="{e(alt)}" loading="{'eager' if n < 2 else 'lazy'}">
+<figcaption><span>{e(leg)}</span><span>{n + 1}/{total}</span></figcaption>
+</figure>"""))
+    blocos, i = [], 0
+    while i < len(figs):
+        if figs[i][0] and i + 1 < len(figs) and figs[i + 1][0]:
+            blocos.append(f'<div class="par">\n{figs[i][1]}\n{figs[i + 1][1]}\n</div>')
+            i += 2
+        else:
+            blocos.append(figs[i][1])
+            i += 1
+    return "\n".join(blocos)
+
+
+def pagina_projeto(cfg, p, prox, total):
+    imagens = medidas(SITE / "img" / p["slug"])
+    return (cabeca(f'{p["nome"]} — {cfg["nome"]}', "../../", f'{p["nome"]}: {p["tipo"]}, {p["ano"]}.')
+            + f"""<body>
+<div class="projeto">
+<aside class="ficha">
+<div class="alto"><a href="../../">{e(cfg["nome"])}</a><a href="../../">← Índice</a></div>
+<h1>{e(p["nome"])}</h1>
+<div class="meta">
+<div><span>Quando</span><br>{e(p["ano"])}</div>
+<div><span>Tipo</span><br>{e(p["tipo"])}</div>
+</div>
+<p class="texto">{e(p["texto"])}</p>
+<div class="proximo"><span>Próximo</span><a href="../{prox["slug"]}/">{e(prox["nome"])} →</a></div>
+</aside>
+<main class="galeria">
+{galeria(p, imagens)}
+<a class="proximo-grande" href="../{prox["slug"]}/">Próximo: {e(prox["nome"])} →</a>
+</main>
+</div>
+</body>
+</html>
+""")
+
+
+def pagina_sobre(cfg, total):
+    def contato(rotulo, valor, href):
+        if not valor:
+            return f"<div><span>{rotulo}</span>[{rotulo.lower()}]</div>"
+        return f'<div><span>{rotulo}</span><a href="{e(href)}">{e(valor)}</a></div>'
+    insta = cfg.get("instagram", "")
+    return (cabeca(f'Sobre — {cfg["nome"]}', "../", f'Sobre {cfg["nome"]}.')
+            + f"""<body>
+{topo(cfg, "../", "sobre", total)}
+<main class="sobre">
+<h1>Sobre</h1>
+<p class="bio">[Um parágrafo sobre você, na sua voz: o que você faz, como desenha, com quem gosta de trabalhar.]</p>
+<div class="contatos">
+{contato("Email", cfg.get("email"), "mailto:" + cfg.get("email", ""))}
+{contato("Instagram", insta.rstrip("/").split("/")[-1] if insta else "", insta)}
+{contato("Behance", "amandacosta86" if cfg.get("behance") else "", cfg.get("behance", ""))}
+</div>
+</main>
+</body>
+</html>
+""")
+
+
+def main():
+    dados = json.loads((AQUI / "projetos.json").read_text())
+    cfg, projetos = dados["site"], dados["projetos"]
+    behance = {b[0]: b for b in json.loads((AQUI / "behance.json").read_text())}
+    for p in projetos:
+        p["_qtd"] = {t: len(behance[t][3]) for t, _ in p["partes"]}
+        capa(SITE / "img" / p["slug"])
+
+    (SITE / "index.html").write_text(pagina_indice(cfg, projetos))
+    for i, p in enumerate(projetos):
+        prox = projetos[(i + 1) % len(projetos)]
+        destino = SITE / "projetos" / p["slug"]
+        destino.mkdir(parents=True, exist_ok=True)
+        (destino / "index.html").write_text(pagina_projeto(cfg, p, prox, len(projetos)))
+    (SITE / "sobre").mkdir(exist_ok=True)
+    (SITE / "sobre" / "index.html").write_text(pagina_sobre(cfg, len(projetos)))
+    print(f"ok: índice + {len(projetos)} projetos + sobre em {SITE}")
+
+
+if __name__ == "__main__":
+    main()

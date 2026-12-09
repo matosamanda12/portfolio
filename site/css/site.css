@@ -1,0 +1,135 @@
+/* amanda matos — portfólio
+   Uma grotesca só, fios pretos finos, fundo branco. O trabalho dá a cor. */
+
+:root {
+  --tinta: #111;
+  --papel: #fff;
+  --fio: 1px solid var(--tinta);
+  --margem: clamp(16px, 2vw, 28px);
+  --grande: clamp(36px, 4.6vw, 66px);
+  --texto: clamp(17px, 1.35vw, 19px);
+  --miudo: 14px;
+  --fonte: "Inter Tight", "Neue Haas Grotesk Display Pro", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: var(--fonte);
+  font-size: var(--texto);
+  line-height: 1.32;
+}
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; }
+
+/* ---------- topo ---------- */
+.topo {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0 12px;
+  padding: 16px var(--margem);
+  font-size: 19px;
+  position: relative;
+  z-index: 2;
+}
+.topo .nome { font-weight: 500; }
+.topo .atual { opacity: .45; }
+.topo .fim { text-align: right; }
+
+/* ---------- índice ---------- */
+.pagina-indice { min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+.fundo {
+  position: fixed; inset: -60px; z-index: 0; pointer-events: none;
+  opacity: 0; transition: opacity .35s;
+}
+.fundo.visivel { opacity: .75; }
+.fundo img { width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.1); }
+
+.lista {
+  position: relative; z-index: 1;
+  margin: 0;
+  padding: 10px var(--margem) 48px;
+  font-size: var(--grande);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  max-width: 1400px;
+}
+.lista a:hover { text-decoration: none; }
+.lista a.ativo,
+.lista a:focus-visible {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--tinta);
+  outline: none;
+}
+
+.rodape {
+  position: sticky; bottom: 0; z-index: 2;
+  margin-top: auto;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px var(--margem);
+  font-size: var(--miudo);
+  border-top: var(--fio);
+  background: var(--papel);
+}
+.rodape :nth-child(2) { text-align: center; }
+.rodape :nth-child(3) { text-align: right; }
+
+/* ---------- projeto ---------- */
+.projeto { display: grid; grid-template-columns: 400px minmax(0, 1fr); min-height: 100vh; }
+.ficha {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column;
+  padding: 16px var(--margem) 22px;
+  border-right: var(--fio);
+  overflow-y: auto;
+}
+.ficha .alto { display: flex; justify-content: space-between; font-size: 19px; }
+.ficha h1 {
+  margin: 40px 0 18px;
+  font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400;
+}
+.meta { display: flex; gap: 28px; font-size: 15px; line-height: 1.35; border-top: var(--fio); padding-top: 8px; }
+.meta span { opacity: .55; }
+.ficha .texto { margin: 22px 0 0; }
+.ficha .proximo { margin-top: auto; padding-top: 32px; font-size: 15px; }
+.ficha .proximo span { display: block; opacity: .55; margin-bottom: 6px; }
+.ficha .proximo a { font-size: 40px; line-height: 1.02; letter-spacing: -0.03em; }
+
+.galeria { padding: 16px var(--margem) 40px 20px; display: flex; flex-direction: column; gap: 20px; }
+.galeria figure { margin: 0; }
+.galeria img { width: 100%; height: auto; background: #f2f2f2; }
+.galeria figcaption {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: var(--miudo); padding-top: 6px; margin-top: 6px; border-top: var(--fio);
+}
+.par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.proximo-grande {
+  display: block; border-top: var(--fio); padding-top: 10px; margin-top: 40px;
+  font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em;
+}
+
+/* ---------- sobre ---------- */
+.sobre { padding: 10px var(--margem) 60px; max-width: 1100px; }
+.sobre h1 { margin: 0 0 28px; font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
+.sobre .bio { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 40px; }
+.contatos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: var(--fio); padding-top: 8px; font-size: 15px; }
+.contatos span { display: block; opacity: .55; }
+
+/* ---------- celular ---------- */
+@media (max-width: 800px) {
+  .topo { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; font-size: 16px; }
+  .topo .some-celular { display: none; }
+  .rodape { grid-template-columns: 1fr 1fr; }
+  .rodape :nth-child(2) { display: none; }
+  .projeto { display: block; }
+  .ficha { position: static; height: auto; border-right: 0; border-bottom: var(--fio); }
+  .ficha h1 { margin-top: 28px; }
+  .ficha .proximo { display: none; }
+  .galeria { padding: 16px var(--margem) 32px; }
+  .par { grid-template-columns: 1fr; }
+  .contatos { grid-template-columns: 1fr; }
+}
