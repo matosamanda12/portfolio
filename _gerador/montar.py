@@ -147,6 +147,8 @@ def galeria(p, imagens):
                      f'preload="{"auto" if n < 2 else "metadata"}" aria-label="{e(alt)}"></video>')
         else:
             midia = f'<img src="{src}" width="{w}" height="{h}" alt="{e(alt)}" loading="{"eager" if n < 2 else "lazy"}">'
+            if p.get("ampliar"):
+                midia = f'<a class="ampliar" href="{src}" target="_blank" rel="noopener" title="ver em tamanho grande">{midia}</a>'
         if n in inicio:
             figs.append((None, f'<h2 class="secao">{e(inicio[n])}</h2>'))
         figs.append((h > w * 1.05, f"""<figure>

@@ -130,16 +130,28 @@
     },
     {
       "slug": "indice-flip",
-      "nome": "índice da FLIP",
+      "nome": "FLIP",
       "ano": "2026",
       "tipo": "Editorial",
       "texto": "[texto breve sobre o projeto]",
       "partes": [
         [
           "índice da FLIP2026",
-          ""
+          "",
+          3
+        ],
+        [
+          "Frente",
+          "Frente",
+          1
+        ],
+        [
+          "Verso",
+          "Verso",
+          1
         ]
-      ]
+      ],
+      "ampliar": true
     },
     {
       "slug": "desenhos",
