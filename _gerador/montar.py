@@ -43,9 +43,9 @@ def topo(cfg, raiz, atual, total):
     def item(rotulo, href, chave, extra=""):
         cls = (' class="atual"' if chave == atual else "")
         return f'<a href="{href}"{cls}{extra}>{rotulo}</a>'
-    behance = (f'<a href="{e(cfg["behance"])}" class="some-celular">Behance ↗</a>'
+    behance = (f'<a href="{e(cfg["behance"])}" class="some-celular" target="_blank" rel="noopener">Behance ↗</a>'
                if cfg.get("behance") else "")
-    insta = (f'<a href="{e(cfg["instagram"])}" class="some-celular">Instagram ↗</a>'
+    insta = (f'<a href="{e(cfg["instagram"])}" class="some-celular" target="_blank" rel="noopener">Instagram ↗</a>'
              if cfg.get("instagram") else '<span class="some-celular"></span>')
     return f"""<header class="topo">
 <a href="{raiz}" class="nome">{e(cfg["nome"])}</a>
@@ -212,7 +212,8 @@ def pagina_sobre(cfg, total, cv=None):
     def contato(rotulo, valor, href):
         if not valor:
             return f"<div><span>{rotulo}</span>[{rotulo.lower()}]</div>"
-        return f'<div><span>{rotulo}</span><a href="{e(href)}">{e(valor)}</a></div>'
+        nova = ' target="_blank" rel="noopener"' if href.startswith("http") else ""
+        return f'<div><span>{rotulo}</span><a href="{e(href)}"{nova}>{e(valor)}</a></div>'
     insta = cfg.get("instagram", "")
     return (cabeca(f'Sobre — {cfg["nome"]}', "../", f'Sobre {cfg["nome"]}.')
             + f"""<body>
