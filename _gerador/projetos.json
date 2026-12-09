@@ -142,15 +142,36 @@
       ]
     },
     {
-      "slug": "tios",
-      "nome": "Tios",
-      "ano": "2026",
+      "slug": "desenhos",
+      "nome": "Desenhos",
+      "ano": "2024–2026",
       "tipo": "Ilustração",
       "texto": "[texto breve sobre o projeto]",
       "partes": [
         [
+          "Ilustração",
+          "Ilustração",
+          1
+        ],
+        [
+          "Monstro da tomada",
+          "Monstro da tomada",
+          1
+        ],
+        [
+          "Ilustra // RIO",
+          "Rio",
+          1
+        ],
+        [
+          "ILUSTRAÇÕES TOALHAS DE MESA",
+          "Toalhas de mesa",
+          4
+        ],
+        [
           "TIOS",
-          ""
+          "Tios",
+          5
         ]
       ]
     },
@@ -176,19 +197,6 @@
       "partes": [
         [
           "Projeto Gráfico LPS Tapecar",
-          ""
-        ]
-      ]
-    },
-    {
-      "slug": "gravadora-milton",
-      "nome": "Gravadora Milton",
-      "ano": "2025",
-      "tipo": "Projeto gráfico",
-      "texto": "[texto breve sobre o projeto]",
-      "partes": [
-        [
-          "Projeto Gráfico Gravadora//Milton",
           ""
         ]
       ]
@@ -228,19 +236,6 @@
       "partes": [
         [
           "PRE-PARTY PENTHAUS CALLING",
-          ""
-        ]
-      ]
-    },
-    {
-      "slug": "toalhas-de-mesa",
-      "nome": "Toalhas de mesa",
-      "ano": "2026",
-      "tipo": "Ilustração",
-      "texto": "[texto breve sobre o projeto]",
-      "partes": [
-        [
-          "ILUSTRAÇÕES TOALHAS DE MESA",
           ""
         ]
       ]
@@ -319,50 +314,13 @@
       "partes": [
         [
           "Rio Innovation Week",
-          "OOH"
+          "OOH",
+          8
         ],
         [
           "Projetos Gráficos de Email Marketing RIW",
-          "Email marketing"
-        ]
-      ]
-    },
-    {
-      "slug": "toz",
-      "nome": "TOZ",
-      "ano": "2024",
-      "tipo": "Instagram",
-      "texto": "Trabalho para o Instagram do artista TOZ.",
-      "partes": [
-        [
-          "Instagram TOZ",
-          ""
-        ]
-      ]
-    },
-    {
-      "slug": "monstro-da-tomada",
-      "nome": "Monstro da tomada",
-      "ano": "2024",
-      "tipo": "Print ilustrado",
-      "texto": "Print ilustrando um dos medos que tinha quando pequena. Tentando, de maneira lúdica, apresentar o medo como algo que a gente convive, dá nome e também cuida.",
-      "partes": [
-        [
-          "Monstro da tomada",
-          ""
-        ]
-      ]
-    },
-    {
-      "slug": "rio",
-      "nome": "Rio",
-      "ano": "2025",
-      "tipo": "Ilustração",
-      "texto": "[texto breve sobre o projeto]",
-      "partes": [
-        [
-          "Ilustra // RIO",
-          ""
+          "Email marketing",
+          8
         ]
       ]
     },
@@ -388,19 +346,6 @@
       "partes": [
         [
           "Poster",
-          ""
-        ]
-      ]
-    },
-    {
-      "slug": "ilustracao",
-      "nome": "Ilustração",
-      "ano": "2026",
-      "tipo": "Ilustração",
-      "texto": "[renomear e escrever]",
-      "partes": [
-        [
-          "Ilustração",
           ""
         ]
       ]

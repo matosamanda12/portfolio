@@ -124,8 +124,8 @@ def pagina_indice(cfg, projetos):
 def galeria(p, imagens):
     """Agrupa imagens: duas verticais seguidas ficam lado a lado; o resto ocupa a largura toda."""
     legendas = []
-    for titulo, legenda in p["partes"]:
-        legendas.extend([legenda] * p["_qtd"][titulo])
+    for parte in p["partes"]:
+        legendas.extend([parte[1]] * p["_qtd"][parte[0]])
     total = len(imagens)
     figs = []
     for n, (arq, w, h) in enumerate(imagens):
@@ -250,7 +250,7 @@ def main():
     cfg, projetos = dados["site"], dados["projetos"]
     behance = {b[0]: b for b in json.loads((AQUI / "behance.json").read_text())}
     for p in projetos:
-        p["_qtd"] = {t: len(behance[t][3]) for t, _ in p["partes"]}
+        p["_qtd"] = {x[0]: (x[2] if len(x) > 2 else len(behance[x[0]][3])) for x in p["partes"]}
         capa(SITE / "img" / p["slug"])
 
     (SITE / "index.html").write_text(pagina_indice(cfg, projetos))
