@@ -44,7 +44,7 @@ def topo(cfg, raiz, atual, total):
         cls = (' class="atual"' if chave == atual else "")
         return f'<a href="{href}"{cls}{extra}>{rotulo}</a>'
     behance = (f'<a href="{e(cfg["behance"])}" class="some-celular">Behance ↗</a>'
-               if cfg.get("behance") else "<span></span>")
+               if cfg.get("behance") else "")
     insta = (f'<a href="{e(cfg["instagram"])}" class="some-celular">Instagram ↗</a>'
              if cfg.get("instagram") else '<span class="some-celular"></span>')
     return f"""<header class="topo">
@@ -226,7 +226,6 @@ def pagina_sobre(cfg, total, cv=None):
 <div class="contatos">
 {contato("Email", cfg.get("email"), "mailto:" + cfg.get("email", ""))}
 {contato("Instagram", insta.rstrip("/").split("/")[-1] if insta else "", insta)}
-{contato("Behance", "amandacosta86" if cfg.get("behance") else "", cfg.get("behance", ""))}
 </div>
 {curriculo(cv)}
 {recado(cfg)}
