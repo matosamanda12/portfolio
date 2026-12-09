@@ -54,7 +54,15 @@ def topo(cfg, raiz, atual, total):
 {behance}
 {insta}
 <span class="fim some-celular"></span>
+<img class="eu-hover" src="{raiz}img/eu.jpg" alt="" aria-hidden="true">
 </header>
+<script>
+(function(){{var n=document.querySelector('.topo .nome'),f=document.querySelector('.eu-hover');
+if(!n||!f||!matchMedia('(hover:hover)').matches)return;
+n.addEventListener('mouseenter',function(){{f.classList.add('ver')}});
+n.addEventListener('mouseleave',function(){{f.classList.remove('ver')}});
+n.addEventListener('mousemove',function(ev){{f.style.left=(ev.clientX+18)+'px';f.style.top=(ev.clientY+18)+'px'}});}})();
+</script>
 """
 
 
