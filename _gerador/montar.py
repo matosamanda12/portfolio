@@ -221,7 +221,7 @@ def pagina_sobre(cfg, total, cv=None):
 <h1>Sobre</h1>
 <div class="apresenta">
 <img src="../img/amanda.jpg" width="276" height="276" alt="Foto de {e(cfg["nome"])}">
-<p class="bio">[Um parágrafo sobre você, na sua voz: o que você faz, como desenha, com quem gosta de trabalhar.]</p>
+<p class="bio">{e(cfg.get("bio") or "[Um parágrafo sobre você, na sua voz.]")}</p>
 </div>
 <div class="contatos">
 {contato("Email", cfg.get("email"), "mailto:" + cfg.get("email", ""))}
