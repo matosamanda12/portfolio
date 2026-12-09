@@ -185,7 +185,30 @@ def recado(cfg):
 </section>"""
 
 
-def pagina_sobre(cfg, total):
+def curriculo(cv):
+    if not cv:
+        return ""
+    def lista(itens):
+        linhas = []
+        for nome, desc, quando in itens:
+            q = f'<span class="quando">{e(quando)}</span>' if quando else ""
+            linhas.append(f'<li><strong>{e(nome)}</strong>{q}<br>{e(desc)}</li>')
+        return "\n".join(linhas)
+    comp = "\n".join(f"<li>{e(c)}</li>" for c in cv.get("competencias", []))
+    return f"""<div class="cv">
+<section class="cv-exp"><h2>Experiência</h2><ul>
+{lista(cv.get("experiencia", []))}
+</ul></section>
+<section><h2>Formação</h2><ul>
+{lista(cv.get("formacao", []))}
+</ul></section>
+<section><h2>Competências</h2><ul>
+{comp}
+</ul></section>
+</div>"""
+
+
+def pagina_sobre(cfg, total, cv=None):
     def contato(rotulo, valor, href):
         if not valor:
             return f"<div><span>{rotulo}</span>[{rotulo.lower()}]</div>"
@@ -205,6 +228,7 @@ def pagina_sobre(cfg, total):
 {contato("Instagram", insta.rstrip("/").split("/")[-1] if insta else "", insta)}
 {contato("Behance", "amandacosta86" if cfg.get("behance") else "", cfg.get("behance", ""))}
 </div>
+{curriculo(cv)}
 {recado(cfg)}
 </main>
 {'<script src="../js/recado.js"></script>' if cfg.get("recado") else ""}
@@ -228,7 +252,7 @@ def main():
         destino.mkdir(parents=True, exist_ok=True)
         (destino / "index.html").write_text(pagina_projeto(cfg, p, prox, len(projetos)))
     (SITE / "sobre").mkdir(exist_ok=True)
-    (SITE / "sobre" / "index.html").write_text(pagina_sobre(cfg, len(projetos)))
+    (SITE / "sobre" / "index.html").write_text(pagina_sobre(cfg, len(projetos), dados.get("curriculo")))
     print(f"ok: índice + {len(projetos)} projetos + sobre em {SITE}")
 
 

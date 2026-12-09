@@ -9,6 +9,21 @@
     "recado": false,
     "recado_destino": ""
   },
+  "curriculo": {
+    "experiencia": [
+      ["Bucket Listers", "seasonal job", "set. – dez. 2026"],
+      ["Seiva", "designer pleno", "jun. – atual"],
+      ["Yolkhaus", "designer pleno; desenvolvimento de IV e comunicação em todas as mídias", ""],
+      ["LER", "designer júnior; desenvolvimento de mídia OOH para o Rio Innovation Week", ""],
+      ["Empresa Júnior PUC-Rio", "marketing e vendas, branding e desenvolvimento de IV para marcas", ""],
+      ["Agência Café Marketing", "desenvolvimento de IV e material gráfico para marcas", ""],
+      ["EAV", "imagem: do desenho aos outros meios", ""]
+    ],
+    "formacao": [
+      ["PUC-Rio", "design com ênfase em comunicação visual", ""]
+    ],
+    "competencias": ["pacote Adobe completo", "Premiere", "Figma", "Claude", "inglês fluente"]
+  },
   "projetos": [
     {"slug": "jantar-fofo", "nome": "Jantar Fofo", "ano": "2024–2026", "tipo": "Identidade, menu, flyers, campanha",
      "texto": "Jantar Fofo, uma proposta de experiência gastronômica itinerante. [complete: o que você fez ao longo das edições]",

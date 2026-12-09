@@ -120,6 +120,13 @@ img { display: block; max-width: 100%; }
 .apresenta img { width: 180px; height: 180px; object-fit: cover; }
 .apresenta .bio { margin: 0; }
 
+/* currículo */
+.cv { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; margin-top: 56px; }
+.cv h2 { margin: 0 0 12px; padding-top: 6px; border-top: var(--fio); font-size: 15px; font-weight: 400; opacity: .55; }
+.cv ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 1.3; }
+.cv strong { font-weight: 500; }
+.cv .quando { margin-left: 10px; font-size: 14px; opacity: .55; }
+
 /* recado */
 .recado { margin-top: 72px; border-top: var(--fio); padding-top: 10px; }
 .recado h2 { margin: 0 0 18px; font-size: var(--grande); line-height: 1.02; letter-spacing: -0.035em; font-weight: 400; }
@@ -158,6 +165,7 @@ img { display: block; max-width: 100%; }
   .contatos { grid-template-columns: 1fr; }
 
   .apresenta img { width: 140px; height: 140px; }
+  .cv { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
   .recado .linha { grid-template-columns: 1fr; }
   .recado button { justify-self: start; }
 }
