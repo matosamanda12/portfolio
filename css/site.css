@@ -172,5 +172,5 @@ img { display: block; max-width: 100%; }
 }
 
 /* foto que aparece junto do cursor no nome */
-.eu-hover { position: fixed; left: 0; top: 0; width: 240px; height: auto; pointer-events: none; z-index: 60; opacity: 0; transition: opacity .12s; }
+.eu-hover { position: fixed; left: 0; top: 0; width: 240px; height: auto; pointer-events: none; z-index: 999; opacity: 0; transition: opacity .12s; }
 .eu-hover.ver { opacity: 1; }
